@@ -41,18 +41,17 @@ interface TestimonialCardProps extends Testimonial {
 
 function TestimonialCard({ quote, name, role, initials, targetRotate, delay }: TestimonialCardProps) {
   const [ref, inView] = useInView(0.2);
-  const randomStart = useRef<{ x: number; rotate: number }  | any >({
+  const randomStart = useRef<{ x: number; rotate: number } | null>({
     x: Math.random() * 60 - 30,
     rotate: targetRotate + (Math.random() * 14 - 7),
   });
 
   const cssVars = {
-    "--start-x": `${randomStart.current.x}px`,
-    "--start-rotate": `${randomStart.current.rotate}deg`,
+    "--start-x": `${randomStart.current?.x}px`,
+    "--start-rotate": `${randomStart.current?.rotate}deg`,
     "--target-rotate": `${targetRotate}deg`,
     "--delay": `${delay}ms`,
   } as CSSProperties;
-
   return (
     <div ref={ref} className={`testimonial-card ${inView ? "shown" : ""}`} style={cssVars}>
       <p className="testimonial-quote">{quote}</p>
